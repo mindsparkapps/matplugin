@@ -10,7 +10,7 @@
 // 1.9 tema claro (auto / claro / oscuro) y estilo propio o de ZenBan, como TablaQuiz y MemoSpark
 // 2.0 tarjetas con gráficos, desafíos que rotan en otro orden con más problemas, link a la lección desde los fallos y lección de proporción inversa y función racional
 // 2.1 las tarjetas giran al responder y muestran la respuesta en el reverso
-window.MATHVIZ_VERSION = '2.1';
+window.MATHVIZ_VERSION = '2.2';
 (function () {
   const header = document.getElementById('app-header');
   if (!header) return;
