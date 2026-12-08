@@ -342,6 +342,21 @@
       render();
     }
 
+    // Al responder, la carta gira: se da media vuelta y aparece el reverso con la respuesta y la explicación
+    function flipTo() {
+      const box = root.querySelector('.lc-card');
+      if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { render(); return; }
+      box.classList.remove('lc-in');
+      box.classList.add('lc-out');
+      setTimeout(() => {
+        render();
+        box.classList.remove('lc-out');
+        void box.offsetWidth;
+        box.classList.add('lc-in');
+        setTimeout(() => box.classList.remove('lc-in'), 400);
+      }, 220);
+    }
+
     function render() {
       const mastered = templates.filter(t => (state.stats[t.topic] || {}).run >= 3).length;
       root.querySelector('.lc-info').innerHTML = `🃏 Tarjetas vistas: <b>${state.total}</b> · aciertos <b class="good">${state.good}</b> · racha <b>${state.streak}</b> (récord ${state.best}) · dominados <b>${mastered} de ${templates.length}</b>`;
@@ -377,7 +392,7 @@
         state.total++;
         if (ok) { state.good++; state.streak++; s.ok++; s.run++; state.best = Math.max(state.best, state.streak); }
         else { state.streak = 0; s.fail++; s.run = 0; }
-        render();
+        flipTo();
         persist();
         return;
       }

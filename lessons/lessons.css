@@ -343,7 +343,11 @@ body.lesson-mode #app-header { left: 0; padding: 0 14px; }
 .lq-bar-track i.is-good { background: var(--c-good); }
 .lq-gwrap { max-width: 440px; margin: 8px 0; }
 .lq-link { font-size: 13px; font-weight: 600; white-space: nowrap; }
-.lc-card { margin: 12px 0; }
+.lc-card { margin: 12px 0; perspective: 900px; }
+.lc-card > .quiz-q { transform-origin: center; backface-visibility: hidden; }
+.lc-card.lc-out > .quiz-q { transform: rotateY(90deg); transition: transform .22s ease-in; }
+.lc-card.lc-in > .quiz-q { animation: lc-flip-in .26s ease-out; }
+@keyframes lc-flip-in { from { transform: rotateY(-90deg); } to { transform: rotateY(0); } }
 .lc-info { font-size: 15px; }
 /* Lección de proporción inversa */
 .iv-minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 10px 0; }
